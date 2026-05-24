@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Body Dynamics Physiotherapy Clinic in Toronto – expert sports physiotherapy, pelvic floor therapy, orthopedic rehab, and neurological care. Book your appointment today.">
+    <title>Body Dynamics Physiotherapy | Toronto Sports & Pelvic Floor Therapy</title>
+    <style>
+        :root {
+            --primary: #019640;
+            --primary-dark: #017a34;
+            --secondary: #14103f;
+            --accent: #ffffff;
+            --light-bg: #f8fafc;
+            --gray-light: #eef2f5;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --shadow-sm: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: white;
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.9rem 0;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+        .logo small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            display: block;
+            color: #cbd5e6;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f0f2f8;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--primary);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(1,150,64,0.25);
+            border: none;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(1,150,64,0.35);
+        }
+        .hero {
+            background: linear-gradient(115deg, rgba(20,16,63,0.85) 0%, rgba(20,16,63,0.7) 100%), url('https://cdn-ildnepc.nitrocdn.com/dFPWdUjyEAxcCwLjmySwGuCexXjWIQds/assets/images/optimized/rev-df52b90/bodydynamics.ca/wp-content/uploads/2024/09/how-chiropractic-treatment-work.webp');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-badge {
+            background: rgba(1,150,64,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.92;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--secondary);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid #e9edf2;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #edf2f7;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .article-full {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #eef2f5;
+            transition: var(--transition);
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: #5b6e8c;
+            font-size: 0.85rem;
+        }
+        .article-content {
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+        .article-content h3 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+        }
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 1.8rem;
+        }
+        .article-content blockquote {
+            border-left: 5px solid var(--primary);
+            background: #f0fdf4;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        .contact-block {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 32px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .map {
+            height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .clinic-image {
+            width: 100%;
+            border-radius: 32px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        footer {
+            background: var(--secondary);
+            color: #eef2ff;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">Body <span>Dynamics</span><small>Evidence-based rehab · Toronto</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#specialties">Specialties</a></li>
+                <li><a href="#articles">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero section with YOUR image from your website -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-badge">🏆 Trusted Toronto Physiotherapy Clinic</div>
+        <h1>Physiotherapy & Pelvic Floor Therapy<br>in Toronto</h1>
+        <p>Sports rehab, pelvic health, orthopedics & neurological care — personalized treatment for lasting recovery.</p>
+        <a href="tel:6477992686" class="btn" style="margin-top: 1.8rem;">📞 Book an Appointment →</a>
+    </div>
+</section>
+
+<!-- FIRST IMAGE - Using YOUR exact image from your original file -->
+<div class="container">
+    <img src="https://cdn-ildnepc.nitrocdn.com/dFPWdUjyEAxcCwLjmySwGuCexXjWIQds/assets/images/optimized/rev-df52b90/bodydynamics.ca/wp-content/uploads/2025/12/shoulder-impingement.webp" alt="Shoulder impingement physiotherapy treatment" class="clinic-image">
+    <p style="text-align: center; color: #666; margin-top: 0.5rem; font-size: 0.85rem;">Professional physiotherapy treatment session at Body Dynamics</p>
+</div>
+
+<!-- quick value props -->
+<section class="container">
+    <div class="feature-grid">
+        <div class="feature-card"><i class="fas fa-user-md"></i><h3>Experienced Team</h3><p>Registered physiotherapists with advanced training in sports & pelvic health.</p></div>
+        <div class="feature-card"><i class="fas fa-calendar-alt"></i><h3>Flexible Hours</h3><p>Mon-Fri 8am–8pm | Sat 9am–4pm — convenient for busy schedules.</p></div>
+        <div class="feature-card"><i class="fas fa-hand-holding-heart"></i><h3>Personalized Care</h3><p>Custom treatment plans, one-on-one sessions, evidence-based techniques.</p></div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="container">
+    <h2 class="section-title">Our Physiotherapy Services</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-running service-icon"></i><h3>Sports Physiotherapy</h3><p>Injury prevention, return-to-sport protocols, and performance optimization for athletes.</p></div>
+        <div class="service-card"><i class="fas fa-female service-icon"></i><h3>Pelvic Floor Therapy</h3><p>Incontinence, pelvic pain, pre/postnatal care — compassionate, specialized support.</p></div>
+        <div class="service-card"><i class="fas fa-bone service-icon"></i><h3>Orthopedic Rehab</h3><p>Post-surgery, joint pain, arthritis, and musculoskeletal injuries.</p></div>
+        <div class="service-card"><i class="fas fa-brain service-icon"></i><h3>Neurological Physiotherapy</h3><p>Stroke, MS, Parkinson's — regain mobility and independence.</p></div>
+        <div class="service-card"><i class="fas fa-hands-helping service-icon"></i><h3>Manual Therapy</h3><p>Hands-on joint mobilization, soft tissue release, and myofascial techniques.</p></div>
+        <div class="service-card"><i class="fas fa-chart-line service-icon"></i><h3>Custom Exercise Programs</h3><p>Tailored rehab plans with ongoing reassessment and remote support.</p></div>
+    </div>
+</section>
+
+<!-- Specialized section -->
+<section id="specialties" class="container" style="background: #f4f9fe; border-radius: 48px; padding: 2rem 1.5rem; margin: 2rem auto;">
+    <h2 class="section-title">Specialized Clinical Expertise</h2>
+    <div class="feature-grid" style="margin-bottom: 0;">
+        <div class="feature-card" style="background: white;"><i class="fas fa-baby"></i><h3>Pelvic Floor & Postpartum</h3><p>Dedicated pelvic health physiotherapy for diastasis recti, prolapse, and bladder issues.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-bicycle"></i><h3>Sports Injury Recovery</h3><p>Return-to-sport testing, biomechanical analysis, and injury prevention plans.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-lungs"></i><h3>Concussion Management</h3><p>Vestibular rehab, cervicogenic dizziness, and gradual exertion protocols.</p></div>
+    </div>
+</section>
+
+<!-- SECOND IMAGE - Using YOUR exact image from your original file -->
+<div class="container">
+    <img src="https://cdn-ildnepc.nitrocdn.com/dFPWdUjyEAxcCwLjmySwGuCexXjWIQds/assets/images/optimized/rev-df52b90/bodydynamics.ca/wp-content/uploads/2024/09/how-chiropractic-treatment-work.webp" alt="Chiropractic and physiotherapy treatment" class="clinic-image">
+    <p style="text-align: center; color: #666; margin-top: 0.5rem; font-size: 0.85rem;">Comprehensive care at our Toronto physiotherapy clinic</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- ========== 📝 COMPLETE ARTICLE SECTION ===================== -->
+<!-- ========== REPLACE WITH YOUR FULL ARTICLE TEXT ============ -->
+<!-- ============================================================ -->
+<section id="articles" class="container">
+    <h2 class="section-title">Physiotherapy Insights & Education</h2>
+   
+<h1>Why Choosing the Right Physiotherapy Clinic Can Improve Your Health and Recovery</h1>
+
+<p>Physical pain, injuries, mobility limitations, and chronic discomfort can significantly affect a person’s quality of life. Whether caused by sports injuries, workplace strain, poor posture, aging, or surgery, physical conditions often interfere with everyday activities and overall well-being. Many individuals searching for effective treatment options begin by looking for a trusted <a href="https://www.bodydynamics.ca/physiotherapy/"><strong>physiotherapy clinic near me</strong></a> that can provide professional care tailored to their specific recovery goals. Body Dynamics has become a trusted destination for patients seeking personalized physiotherapy services designed to restore mobility, reduce pain, and improve long-term physical health.</p>
+
+<p>Physiotherapy plays an essential role in helping people recover from injuries and manage chronic physical conditions without relying solely on medication or invasive procedures. Through targeted exercises, manual therapy, rehabilitation techniques, and movement education, physiotherapists help patients regain strength, flexibility, and function while preventing future injuries. Body Dynamics focuses on evidence-based physiotherapy treatments that support both short-term recovery and long-term wellness.</p>
+
+<p>Modern lifestyles contribute to a wide range of physical problems that can benefit from physiotherapy treatment. Many individuals spend long hours sitting at desks, using computers, or performing repetitive tasks that place stress on muscles and joints. Others experience pain caused by sports activities, motor vehicle accidents, poor posture, arthritis, or aging-related mobility challenges. Body Dynamics works with patients of all ages and activity levels to develop customized treatment plans that address the root causes of discomfort while improving overall movement quality.</p>
+
+<p>Choosing the right physiotherapy clinic is important because recovery often depends on accurate diagnosis, individualized care, and consistent rehabilitation support. Professional physiotherapists evaluate movement patterns, muscle imbalances, strength limitations, and injury history to create targeted treatment strategies tailored to each patient’s condition. Body Dynamics emphasizes patient-centered care focused on restoring confidence, improving function, and helping individuals return to their normal activities safely and efficiently.</p>
+
+<h2>Understanding the Role of Physiotherapy</h2>
+
+<p>Physiotherapy is a healthcare discipline focused on improving movement, reducing pain, restoring physical function, and supporting injury prevention. Physiotherapists use a combination of hands-on treatment techniques, guided exercise programs, education, and rehabilitation strategies to help patients recover from physical conditions affecting muscles, joints, nerves, and connective tissues.</p>
+
+<p>One of the key goals of physiotherapy is identifying and treating the underlying causes of pain rather than simply masking symptoms temporarily. For example, chronic back pain may be related to poor posture, weak core muscles, limited flexibility, or movement imbalances. A physiotherapist evaluates these contributing factors and develops a personalized treatment plan designed to improve overall physical function.</p>
+
+<p>Physiotherapy is commonly used to treat a wide range of conditions, including sports injuries, neck pain, back pain, joint stiffness, arthritis, tendonitis, post-surgical rehabilitation, workplace injuries, and mobility limitations. Treatment plans are adjusted based on each patient’s age, activity level, lifestyle, and recovery goals.</p>
+
+<p>Body Dynamics focuses on comprehensive physiotherapy care that supports healing, pain management, injury prevention, and long-term physical performance. The clinic works closely with patients to help them understand their conditions and actively participate in the recovery process.</p>
+
+<h2>Common Conditions Treated Through Physiotherapy</h2>
+
+<p>Physiotherapy can be highly effective for managing many different types of physical conditions. One of the most common reasons individuals seek physiotherapy treatment is back and neck pain. Long hours of sitting, repetitive movements, poor posture, and muscle strain often contribute to spinal discomfort that affects work performance and daily activities.</p>
+
+<p>Sports injuries are another major area where physiotherapy plays an important role. Athletes and active individuals frequently experience ligament sprains, muscle strains, tendon injuries, and joint instability caused by physical activity. Physiotherapy helps support healing while improving strength, flexibility, balance, and movement mechanics to reduce the risk of future injuries.</p>
+
+<p>Joint pain and arthritis can also benefit significantly from physiotherapy care. Conditions affecting the knees, hips, shoulders, or wrists often limit mobility and create discomfort during daily tasks. Physiotherapists use targeted exercises and manual therapy techniques to improve joint movement, strengthen supporting muscles, and reduce stiffness.</p>
+
+<p>Post-surgical rehabilitation is another important aspect of physiotherapy. Patients recovering from orthopedic surgeries such as knee replacements, shoulder repairs, or spinal procedures often require guided rehabilitation to restore mobility and function safely. Body Dynamics provides customized rehabilitation programs designed to help patients recover strength and confidence after surgery.</p>
+
+<h2>The Importance of Personalized Treatment Plans</h2>
+
+<p>No two patients experience pain or physical limitations in exactly the same way. Personalized treatment planning is essential for achieving successful physiotherapy outcomes because each individual has unique movement patterns, health history, recovery goals, and lifestyle demands.</p>
+
+<p>Body Dynamics begins treatment with detailed assessments designed to identify the root causes of discomfort and movement limitations. Physiotherapists evaluate posture, flexibility, strength, mobility, balance, joint mechanics, and overall physical function before developing customized care plans.</p>
+
+<p>Personalized treatment may include manual therapy, corrective exercises, stretching routines, strength training, posture correction, mobility work, and injury prevention education. Adjusting treatment based on the patient’s progress helps ensure recovery remains effective and aligned with long-term goals.</p>
+
+<p>Patient education is also an important part of personalized physiotherapy care. Understanding how daily habits, posture, workplace ergonomics, and movement patterns affect the body allows individuals to make informed lifestyle changes that support long-term physical health. Body Dynamics emphasizes education and active participation throughout the rehabilitation process.</p>
+
+<h2>Manual Therapy and Hands-On Treatment Techniques</h2>
+
+<p>Manual therapy is a common component of physiotherapy treatment that involves hands-on techniques used to improve mobility, reduce muscle tension, and relieve pain. Skilled physiotherapists apply controlled movements and soft tissue techniques to affected areas to support healing and restore function.</p>
+
+<p>Joint mobilization techniques help improve restricted movement and reduce stiffness in areas such as the neck, shoulders, hips, and spine. Soft tissue therapy may also be used to address muscle tightness, scar tissue, and trigger points contributing to pain or reduced mobility.</p>
+
+<p>Massage-based techniques can improve blood circulation, decrease tension, and promote relaxation within overworked muscles. These treatments are often combined with corrective exercises and stretching programs to provide more comprehensive rehabilitation results.</p>
+
+<p>Body Dynamics incorporates evidence-based manual therapy techniques into individualized treatment plans designed to improve comfort, movement quality, and overall recovery outcomes. Hands-on treatment can be especially beneficial for patients experiencing chronic pain, sports injuries, or postural dysfunction.</p>
+
+<h2>The Role of Exercise in Physiotherapy Recovery</h2>
+
+<p>Exercise therapy is one of the most important components of physiotherapy because it helps restore strength, flexibility, balance, and coordination. Targeted exercises allow patients to rebuild physical function gradually while improving long-term stability and injury prevention.</p>
+
+<p>Strengthening exercises are commonly prescribed to support weak muscles that may contribute to joint instability or movement imbalances. Core strengthening, for example, is often important for patients with lower back pain because stronger abdominal and spinal support muscles help improve posture and reduce strain.</p>
+
+<p>Stretching and mobility exercises help improve flexibility and restore range of motion in stiff or injured areas. Limited flexibility can contribute to poor movement patterns, muscle tension, and increased injury risk. Physiotherapists guide patients through controlled movements designed to improve mobility safely and effectively.</p>
+
+<p>Balance and coordination training may also be included for patients recovering from injuries, neurological conditions, or surgery. Body Dynamics creates exercise programs tailored to each patient’s abilities and recovery stage while providing guidance to ensure exercises are performed correctly and safely.</p>
+
+<h2>Physiotherapy for Workplace and Postural Problems</h2>
+
+<p>Modern work environments contribute to many physical health issues, particularly for individuals who spend long hours sitting at desks or performing repetitive tasks. Poor posture, limited movement, and ergonomic strain can lead to chronic neck pain, shoulder tension, headaches, wrist discomfort, and lower back pain.</p>
+
+<p>Physiotherapy helps address these workplace-related issues by identifying posture problems and movement imbalances contributing to discomfort. Physiotherapists provide corrective exercises, ergonomic recommendations, and movement strategies designed to reduce strain during daily work activities.</p>
+
+<p>Many individuals develop muscle weakness and tightness patterns associated with prolonged sitting. Weak core muscles, tight hip flexors, rounded shoulders, and forward head posture are common problems that physiotherapy treatment can help correct over time.</p>
+
+<p>Body Dynamics works with patients to improve posture awareness and develop healthy movement habits that support better physical comfort during work and everyday activities. Preventive physiotherapy care can help reduce the risk of chronic pain and repetitive strain injuries in the future.</p>
+
+<h2>Sports Injury Rehabilitation and Performance Support</h2>
+
+<p>Active individuals and athletes often place significant demands on their bodies through training, competition, and recreational activities. Sports injuries can interrupt performance goals and affect daily life if not managed properly.</p>
+
+<p>Physiotherapy plays an important role in sports injury rehabilitation by helping athletes recover safely while minimizing the risk of re-injury. Treatment programs may focus on restoring joint stability, rebuilding muscle strength, improving flexibility, and correcting movement mechanics.</p>
+
+<p>Common sports-related conditions treated through physiotherapy include ligament sprains, tendonitis, muscle strains, knee injuries, shoulder instability, and overuse injuries. Recovery plans are tailored based on the athlete’s sport, fitness level, and performance objectives.</p>
+
+<p>Body Dynamics supports both rehabilitation and injury prevention by helping active individuals improve movement efficiency, flexibility, and muscular balance. Preventive physiotherapy strategies can help athletes maintain performance while reducing long-term injury risks.</p>
+
+<h2>The Importance of Early Treatment</h2>
+
+<p>Many people delay seeking physiotherapy treatment until pain becomes severe or begins interfering significantly with daily life. However, early intervention often leads to faster recovery and better long-term outcomes.</p>
+
+<p>Minor discomfort or stiffness can sometimes progress into more serious conditions if underlying movement issues are not addressed. Early physiotherapy evaluation helps identify problems before they worsen and allows treatment to begin during the early stages of injury or dysfunction.</p>
+
+<p>Prompt treatment may also reduce the need for medications, injections, or surgical intervention in some cases. Addressing mobility limitations, muscle imbalances, and poor movement patterns early can help prevent chronic pain and future injuries.</p>
+
+<p>Body Dynamics encourages patients to seek professional evaluation whenever they experience persistent discomfort, mobility restrictions, or physical limitations affecting their daily activities. Preventive care and early rehabilitation can play a major role in maintaining long-term physical health.</p>
+
+<h2>Why Choosing the Right Physiotherapy Clinic Matters</h2>
+
+<p>Selecting a qualified physiotherapy clinic is essential for achieving safe and effective recovery results. Professional physiotherapists combine clinical expertise, movement analysis, rehabilitation planning, and patient education to create personalized treatment strategies tailored to each individual.</p>
+
+<p>Body Dynamics focuses on providing patient-centered physiotherapy care designed to support both recovery and long-term wellness. The clinic emphasizes thorough assessments, customized rehabilitation plans, and ongoing support throughout the treatment process.</p>
+
+<p>Communication and collaboration are important aspects of successful physiotherapy care. Patients often benefit most when they understand their conditions, participate actively in rehabilitation, and receive guidance tailored to their goals and lifestyle needs. Body Dynamics prioritizes clear communication and individualized attention to help patients feel supported throughout recovery.</p>
+
+<p>Physiotherapy is not only about reducing pain. It is also about restoring confidence, improving movement quality, enhancing physical performance, and supporting long-term health. With professional care, evidence-based treatment strategies, and consistent rehabilitation support, physiotherapy can help individuals regain mobility, return to their normal activities, and improve their overall quality of life.</p>
+
+<!-- ==================== END ARTICLE ZONE ====================== -->
+
+<!-- Contact Section + Map -->
+<section id="contact" class="container">
+    <h2 class="section-title">Visit Our Clinic</h2>
+    <div class="contact-block">
+        <p style="max-width: 700px; margin: 0 auto 1rem;">Evening and Saturday appointments available. Get in touch to start your recovery journey.</p>
+        <div class="contact-info" style="margin: 1.2rem 0;">
+            <p><strong>📞 Phone:</strong> <a href="tel:6477992686" style="color: var(--primary-dark);">647-799-2686</a></p>
+            <p><strong>✉️ Email:</strong> eglinton@bodydynamics.ca</p>
+            <p><strong>📍 Address:</strong> 2010 Eglinton Ave West Suite 202, North York, Ontario M6E 2K3</p>
+            <p><strong>⏰ Hours:</strong> Mon–Fri 8am–8pm | Saturday 9am–4pm</p>
+        </div>
+        <a href="tel:6477992686" class="btn">📅 Book Appointment</a>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d23078.042930327043!2d-79.455451!3d43.694849!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b33ee3bd27cb3%3A0xd6133bc1ee562bf7!2sBody%20Dynamics%20Physiotherapy%20Clinic%20on%20Eglinton!5e0!3m2!1sen!2sus!4v1735371274377!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Body Dynamics Physiotherapy</h4>
+                <p>Evidence-based rehabilitation in Toronto. Specializing in sports injuries, pelvic floor therapy, orthopedics & neurological rehab.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <p>Sports Physiotherapy</p>
+                <p>Pelvic Floor Therapy</p>
+                <p>Orthopedic Rehab</p>
+                <p>Neurological Care</p>
+            </div>
+            <div class="footer-col">
+                <h4>Clinic Info</h4>
+                <p>📞 647-799-2686</p>
+                <p>✉️ eglinton@bodydynamics.ca</p>
+                <p>📍 2010 Eglinton Ave W, North York</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Body Dynamics Physiotherapy Clinic. All rights reserved. | Leading physiotherapy in Toronto.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if (target && target !== '#') {
+                const targetElement = document.querySelector(target);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
